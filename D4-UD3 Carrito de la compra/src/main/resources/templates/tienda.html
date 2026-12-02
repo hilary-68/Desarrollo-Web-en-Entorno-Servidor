@@ -1,0 +1,53 @@
+
+<body>
+    <h1>Manga Store</h1>
+    <p>¡Bienvenido, <strong th:text="${nombre}">Usuario</strong>!</p>
+
+    <div th:if="${mensaje}">
+        <p th:text="${mensaje}"></p>
+    </div>
+    <div th:if="${error}">
+        <p th:text="${error}"></p>
+    </div>
+
+    <form th:action="@{/actualizar}" method="post">
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Manga</th>
+                    <th>Stock actual </th>
+                    <th>Cantidad en carrito</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="prod : ${stock.keySet()}">
+                    <td th:text="${prod}"></td>
+                    <td th:text="${stock.get(prod)}"></td>
+                    <td>
+                        <input type="number" min="0"
+                               th:name="'cantidad_' + ${#strings.replace(#strings.replace(prod,' ','_'),'.','')}"
+                               th:value="${carrito[prod] != null ? carrito[prod] : 0}">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <br>
+        <button type="submit">Actualizar carrito</button>
+        <p>
+            Total provisional: <span th:text="${#numbers.formatDecimal(total, 1, 2)}">0.00</span> €
+        </p>
+    </form>
+
+    <form th:action="@{/finalizar}" method="post">
+        <button type="submit">Finalizar compra</button>
+    </form>
+
+    <p>
+        El stock es provisional. Si pides más de lo disponible se ajustará automáticamente.
+    </p>
+
+    <p>
+        <a th:href="@{/reponedor}">→ Reponer Stock</a>
+    </p>
+</body>

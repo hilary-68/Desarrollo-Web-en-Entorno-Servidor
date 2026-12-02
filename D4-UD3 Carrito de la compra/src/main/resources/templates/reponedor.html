@@ -1,0 +1,32 @@
+<body>
+    <h1>Reposición de Stock </h1>
+
+    <div th:if="${mensaje}">
+        <p th:text="${mensaje}"></p>
+    </div>
+
+    <form th:action="@{/reponer}" method="post">
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Manga</th>
+                    <th>Nuevo stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="prod : ${stock.keySet()}">
+                    <td th:text="${prod}"></td>
+                    <td>
+                        <input type="number" min="0"
+                               th:name="'nuevo_' + ${#strings.replace(#strings.replace(prod,' ','_'),'.','')}"
+                               th:value="${stock[prod]}">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <br>
+        <button type="submit">Actualizar stock</button>
+        <a th:href="@{/tienda}">Volver a la tienda</a>
+    </form>
+</body>

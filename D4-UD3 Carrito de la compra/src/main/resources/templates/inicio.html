@@ -1,0 +1,10 @@
+<body>
+    <h1>Manga Store</h1>
+    <p>Tu tienda online de mangas favoritos</p>
+
+    <form th:action="@{/iniciar}" method="post">
+        <label for="nombre">Ingresa tu nombre:</label>
+        <input type="text" id="nombre" name="nombre"  required>
+        <button type="submit">Entrar a la tienda</button>
+    </form>
+</body>
